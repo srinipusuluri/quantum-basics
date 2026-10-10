@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quantum ML Lab | Explore • Build • Collaborate</title>
+<style>
+:root{--navy:#071329;--ink:#10213e;--muted:#5b6b83;--cyan:#28e0f0;--violet:#9b7bff;--pink:#ff6fae;--lime:#b6f36a;--paper:#f5f8ff;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55}
+a{color:#2457d6;text-decoration:none}a:hover{text-decoration:underline}.hero{background:radial-gradient(circle at 80% 10%,#253b85 0,transparent 34%),radial-gradient(circle at 10% 90%,#174e67 0,transparent 35%),linear-gradient(135deg,#050b1c,#101d42 60%,#28154e);color:white;padding:54px 22px 42px;overflow:hidden;position:relative}.wrap{max-width:1160px;margin:auto}.eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:.76rem;font-weight:800;color:var(--cyan)}h1{font-size:clamp(2.4rem,6vw,4.8rem);line-height:1.02;max-width:900px;margin:14px 0 18px;letter-spacing:-.045em}h1 span{color:var(--cyan)}.hero p{font-size:1.12rem;color:#dce7ff;max-width:780px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.btn{display:inline-block;padding:11px 17px;border-radius:12px;font-weight:800;background:var(--cyan);color:#071329}.btn.secondary{background:transparent;border:1px solid #8295c7;color:#fff}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:25px}.chip{border:1px solid #50628f;background:#ffffff0b;border-radius:99px;padding:6px 11px;font-size:.82rem;color:#e6ecff}
+nav{position:sticky;top:0;z-index:5;background:#fffF;border-bottom:1px solid #dbe4f3;backdrop-filter:blur(14px)}.navinner{max-width:1160px;margin:auto;display:flex;gap:7px;padding:10px 16px;overflow:auto}.navinner a{white-space:nowrap;padding:8px 12px;border-radius:9px;color:#263959;font-size:.9rem;font-weight:750}.navinner a:hover{background:#eaf0ff;text-decoration:none}
+section{padding:42px 20px;scroll-margin-top:65px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:22px}.section-head h2{font-size:clamp(1.7rem,3vw,2.35rem);letter-spacing:-.035em;margin:0}.section-head p{color:var(--muted);max-width:620px;margin:4px 0 0}.kicker{font-size:.76rem;text-transform:uppercase;letter-spacing:.15em;font-weight:900;color:#6555db}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.card{background:white;border:1px solid #e1e8f4;border-radius:18px;padding:20px;box-shadow:0 8px 26px #1b37620a}.card h3{margin:5px 0 8px;font-size:1.15rem}.card p{color:#53637a;margin:8px 0}.icon{font-size:1.65rem}.tag{display:inline-block;font-size:.72rem;font-weight:850;letter-spacing:.04em;border-radius:7px;padding:4px 8px;background:#e9f9ff;color:#086b8a}.card ul{padding-left:19px;color:#53637a}.card li{margin:5px 0}.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.links a{font-size:.86rem;font-weight:800;border:1px solid #dbe5f5;border-radius:9px;padding:7px 9px;background:#f8faff}
+.tinted{background:linear-gradient(135deg,#eef6ff,#f5f0ff)}.usecase{border-top:4px solid var(--cyan)}.finance{border-top-color:#ff9c46}.security{border-top-color:#ff6fae}.health{border-top-color:#44c9a8}.ops{border-top-color:#9b7bff}.energy{border-top-color:#b6cf4d}
+.callout{background:linear-gradient(110deg,#09172f,#1d3268);color:white;border-radius:20px;padding:25px;display:grid;grid-template-columns:1.4fr 1fr;gap:20px;align-items:center}.callout p{color:#dbe6ff}.callout strong{color:var(--cyan)}.callout .mini{background:#ffffff10;border:1px solid #ffffff22;padding:14px;border-radius:13px}
+.steps{counter-reset:step;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.step{background:white;border-radius:16px;padding:18px;border:1px solid #e1e8f4}.step:before{counter-increment:step;content:counter(step);display:grid;place-items:center;width:34px;height:34px;background:linear-gradient(135deg,#26d8ef,#9278ff);border-radius:10px;color:#06152c;font-weight:950;margin-bottom:10px}
+.resource{display:flex;gap:14px;align-items:flex-start}.resource .icon{background:#eef3ff;border-radius:12px;padding:9px}.resource h3{margin:0 0 4px}.resource p{margin:0 0 9px}.resource a{font-weight:800}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden}th,td{text-align:left;padding:12px;border-bottom:1px solid #e4eaf5;vertical-align:top}th{background:#eaf0ff;color:#24385f}td{color:#53637a}
+details{background:white;border:1px solid #e1e8f4;border-radius:13px;padding:14px 16px;margin:9px 0}summary{font-weight:850;cursor:pointer}details p{color:#53637a}
+footer{background:#071329;color:#dbe5ff;padding:32px 20px}footer p{color:#aebfdf}.footerlinks{display:flex;gap:15px;flex-wrap:wrap}.footerlinks a{color:var(--cyan)}
+.small{font-size:.86rem;color:var(--muted)}.note{font-size:.92rem;background:#fff7e7;border:1px solid #ffe0a6;padding:13px 15px;border-radius:12px;color:#714b0b}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.callout{grid-template-columns:1fr}}
+@media(max-width:560px){.grid,.steps{grid-template-columns:1fr}.hero{padding-top:38px}.section-head{display:block}section{padding:32px 15px}th,td{padding:8px;font-size:.87rem}}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="wrap">
+<div class="eyebrow">A collaborative research & build initiative</div>
+<h1>Quantum Machine Learning<br><span>Explore. Build. Benchmark.</span></h1>
+<p>A practical launchpad for people curious about combining quantum computing with AI/ML. Explore use cases in finance, cybersecurity, healthcare, drug discovery, supply chains, energy and beyond—then build small experiments and compare them fairly with classical baselines.</p>
+<div class="hero-actions"><a class="btn" href="#join">🤝 Join the collaboration</a><a class="btn secondary" href="#learning">📚 Start learning</a><a class="btn secondary" href="#projects">🧪 Explore project ideas</a></div>
+<div class="chips"><span class="chip">Qiskit</span><span class="chip">PennyLane</span><span class="chip">Hybrid quantum-classical AI</span><span class="chip">Open research</span><span class="chip">Reproducible benchmarks</span></div>
+</div>
+</header>
+<nav><div class="navinner"><a href="#overview">Overview</a><a href="#usecases">Use cases</a><a href="#learning">Learning links</a><a href="#videos">YouTube</a><a href="#projects">Project ideas</a><a href="#roadmap">Roadmap</a><a href="#join">Join the team</a></div></nav>
+<main>
+<section id="overview">
+<div class="wrap">
+<div class="section-head"><div><div class="kicker">01 / The opportunity</div><h2>What is Quantum Machine Learning?</h2></div></div>
+<div class="grid">
+<article class="card"><div class="icon">⚛️</div><h3>Quantum computing</h3><p>Uses quantum states and gates to process information. Current hardware is noisy and constrained, so circuit depth, qubit count and measurement cost matter.</p><div class="links"><a href="https://quantum.ibm.com/learning" target="_blank" rel="noopener">IBM Quantum Learning ↗</a></div></article>
+<article class="card"><div class="icon">🧠</div><h3>Machine learning</h3><p>Learns patterns from data for tasks such as classification, anomaly detection, forecasting and optimization. Strong classical baselines are essential.</p><div class="links"><a href="https://scikit-learn.org/stable/" target="_blank" rel="noopener">scikit-learn ↗</a></div></article>
+<article class="card"><div class="icon">🔗</div><h3>Hybrid QML</h3><p>Combines classical preprocessing and optimization with quantum circuits or kernels. Common experiments include quantum kernels and variational quantum classifiers.</p><div class="links"><a href="https://qiskit.qotlabs.org/learning/courses/quantum-machine-learning" target="_blank" rel="noopener">IBM QML course ↗</a><a href="https://pennylane.ai/qml" target="_blank" rel="noopener">PennyLane QML ↗</a></div></article>
+</div>
+<div class="note" style="margin-top:16px"><strong>Research principle:</strong> QML is an active research field, not a guaranteed upgrade over classical AI. For every experiment, measure performance, runtime, resource use, robustness and reproducibility against suitable classical methods.</div>
+</div>
+</section>
+<section id="usecases" class="tinted">
+<div class="wrap">
+<div class="section-head"><div><div class="kicker">02 / Where to explore</div><h2>Use cases across industries</h2><p>These are research hypotheses and candidate applications—not claims of proven quantum advantage.</p></div></div>
+<div class="grid">
+<article class="card usecase finance"><div class="icon">💹</div><span class="tag">FINANCE</span><h3>Risk, fraud & portfolio research</h3><p>Explore whether quantum kernels or hybrid models can help with structured financial classification and optimization tasks.</p><ul><li>Fraud and anomaly detection</li><li>Credit-risk classification</li><li>Portfolio optimization and risk scenarios</li><li>Market regime classification</li></ul><div class="links"><a href="https://arxiv.org/abs/2407.12618" target="_blank" rel="noopener">Finance QML review ↗</a><a href="https://arxiv.org/abs/2307.11230" target="_blank" rel="noopener">Quantum finance review ↗</a></div></article>
+<article class="card usecase security"><div class="icon">🛡️</div><span class="tag">SECURITY</span><h3>Cybersecurity & trust</h3><p>Investigate QML for selected detection and classification tasks while keeping cryptography distinct from machine learning.</p><ul><li>Network intrusion classification</li><li>Malware-feature classification</li><li>Identity and access anomaly detection</li><li>Quantum-safe security planning</li></ul><div class="links"><a href="https://csrc.nist.gov/projects/post-quantum-cryptography" target="_blank" rel="noopener">NIST post-quantum cryptography ↗</a><a href="https://www.youtube.com/results?search_query=quantum+machine+learning+cybersecurity+research" target="_blank" rel="noopener">QML security videos ↗</a></div></article>
+<article class="card usecase health"><div class="icon">🧬</div><span class="tag">HEALTHCARE</span><h3>Medicine & life sciences</h3><p>Study small, carefully designed datasets and molecular problems. Clinical claims require rigorous validation and privacy protection.</p><ul><li>Biomarker and disease classification</li><li>Medical-image feature experiments</li><li>Drug candidate and molecular modeling</li><li>Personalized-treatment research</li></ul><div class="links"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12048600/" target="_blank" rel="noopener">Digital health systematic review ↗</a><a href="https://pennylane.ai/qml" target="_blank" rel="noopener">QML learning hub ↗</a></div></article>
+<article class="card usecase"><div class="icon">🚚</div><span class="tag">OPERATIONS</span><h3>Supply chain & logistics</h3><p>Optimization may be a natural testbed for quantum and quantum-inspired approaches, especially on constrained toy problems.</p><ul><li>Route and schedule optimization</li><li>Inventory and resource allocation</li><li>Production planning</li><li>Resilient supply-chain scenarios</li></ul><div class="links"><a href="https://quantum.ibm.com/learning" target="_blank" rel="noopener">IBM Quantum Learning ↗</a><a href="https://www.dwavesys.com/learn/" target="_blank" rel="noopener">D-Wave learning ↗</a></div></article>
+<article class="card usecase energy"><div class="icon">🌎</div><span class="tag">ENERGY & CLIMATE</span><h3>Energy, materials & environment</h3><p>Explore quantum simulation and optimization alongside classical models for complex physical and operational systems.</p><ul><li>Grid and energy scheduling</li><li>Materials and catalyst discovery</li><li>Battery chemistry research</li><li>Climate-data modeling experiments</li></ul><div class="links"><a href="https://pennylane.ai/qml" target="_blank" rel="noopener">PennyLane research demos ↗</a><a href="https://www.energy.gov/science/quantum-information-science" target="_blank" rel="noopener">U.S. DOE QIS ↗</a></div></article>
+<article class="card usecase"><div class="icon">💬</div><span class="tag">AI & RESEARCH</span><h3>NLP, graphs & generative models</h3><p>Explore quantum kernels for text embeddings, graph learning and small hybrid models. Scaling to large LLM workloads remains an open challenge.</p><ul><li>Text and intent classification</li><li>Graph-based risk signals</li><li>Quantum generative models</li><li>Quantum-inspired algorithms</li></ul><div class="links"><a href="https://pennylane.ai/demos" target="_blank" rel="noopener">PennyLane demos ↗</a><a href="https://arxiv.org/search/?query=quantum+machine+learning+NLP&searchtype=all" target="_blank" rel="noopener">NLP research on arXiv ↗</a></div></article>
+</div>
+</div>
+</section>
+<section id="learning">
+<div class="wrap">
+<div class="section-head"><div><div class="kicker">03 / Learn by building</div><h2>High-value learning resources</h2><p>Start with a structured course, then run a small notebook and reproduce its results.</p></div></div>
+<div class="grid">
+<article class="card resource"><div class="icon">🎓</div><div><h3>IBM Quantum: QML course</h3><p>Data encoding, quantum kernels, variational classifiers and quantum neural networks.</p><a href="https://qiskit.qotlabs.org/learning/courses/quantum-machine-learning" target="_blank" rel="noopener">Open course ↗</a></div></article>
+<article class="card resource"><div class="icon">🧪</div><div><h3>PennyLane QML hub</h3><p>Concepts, demos, videos and executable examples for hybrid quantum-classical models.</p><a href="https://pennylane.ai/qml" target="_blank" rel="noopener">Explore QML ↗</a></div></article>
+<article class="card resource"><div class="icon">📘</div><div><h3>PennyLane demonstrations</h3><p>Research-inspired implementations, including quantum machine learning and quantum chemistry.</p><a href="https://www.pennylane.ai/demonstrations" target="_blank" rel="noopener">Browse demos ↗</a></div></article>
+<article class="card resource"><div class="icon">💻</div><div><h3>Qiskit tutorials</h3><p>Hands-on quantum workflows and examples from introductory circuits to advanced topics.</p><a href="https://qiskit.qotlabs.org/docs/tutorials" target="_blank" rel="noopener">Open tutorials ↗</a></div></article>
+<article class="card resource"><div class="icon">🧭</div><div><h3>PennyLane Codebook</h3><p>Guided modules for gates, circuits, algorithms, noise and variational methods.</p><a href="https://pennylane.ai/codebook" target="_blank" rel="noopener">Start Codebook ↗</a></div></article>
+<article class="card resource"><div class="icon">📄</div><div><h3>Research papers</h3><p>Use surveys to understand methods, evidence, limitations and open questions before choosing a project.</p><a href="https://arxiv.org/search/?query=quantum+machine+learning&searchtype=all" target="_blank" rel="noopener">Search arXiv ↗</a></div></article>
+</div>
+</div>
+</section>
+<section id="videos" class="tinted">
+<div class="wrap">
+<div class="section-head"><div><div class="kicker">04 / Watch & learn</div><h2>YouTube learning playlist</h2><p>Curated starting points plus targeted searches for the team's research areas.</p></div></div>
+<div class="grid">
+<article class="card"><div class="icon">▶️</div><h3>How to go from no math to QML</h3><p>Qiskit video with a learning path spanning math, ML, quantum computing and QML.</p><div class="links"><a href="https://www.youtube.com/watch?v=Wn9cU7peOQs" target="_blank" rel="noopener">Watch on YouTube ↗</a></div></article>
+<article class="card"><div class="icon">▶️</div><h3>Quantum ML with Qiskit</h3><p>A coding-focused episode introducing quantum machine learning concepts with Qiskit.</p><div class="links"><a href="https://www.youtube.com/watch?v=OKbcJCUx6xA" target="_blank" rel="noopener">Watch on YouTube ↗</a></div></article>
+<article class="card"><div class="icon">🔎</div><h3>Quantum kernels & classifiers</h3><p>Find walkthroughs on feature maps, kernel estimation and variational classifiers.</p><div class="links"><a href="https://www.youtube.com/results?search_query=Qiskit+quantum+kernel+classifier+tutorial" target="_blank" rel="noopener">Find tutorials ↗</a></div></article>
+<article class="card"><div class="icon">🔎</div><h3>PennyLane hands-on QML</h3><p>Video tutorials for variational circuits, hybrid models and differentiable quantum programming.</p><div class="links"><a href="https://www.youtube.com/results?search_query=PennyLane+quantum+machine+learning+tutorial" target="_blank" rel="noopener">Find tutorials ↗</a></div></article>
+<article class="card"><div class="icon">🔎</div><h3>QML in finance</h3><p>Explore talks and papers about risk, portfolio optimization and fraud-detection research.</p><div class="links"><a href="https://www.youtube.com/results?search_query=quantum+machine+learning+finance+research+talk" target="_blank" rel="noopener">Find talks ↗</a></div></article>
+<article class="card"><div class="icon">🔎</div><h3>QML in healthcare & chemistry</h3><p>Explore molecular simulation, quantum chemistry and biomedical ML research talks.</p><div class="links"><a href="https://www.youtube.com/results?search_query=quantum+machine+learning+healthcare+drug+discovery" target="_blank" rel="noopener">Find talks ↗</a></div></article>
+</div>
+</div>
+</section>
+<section id="projects">
+<div class="wrap">
+<div class="section-head"><div><div class="kicker">05 / Turn learning into research</div><h2>Starter project board</h2><p>Small, testable projects help collaborators build shared skills before moving to larger research questions.</p></div></div>
+<div class="grid">
+<article class="card"><span class="tag">BEGINNER</span><h3>01 · Quantum vs classical classifier</h3><p>Use a small public dataset. Compare logistic regression or an SVM with a quantum-kernel method and a variational classifier.</p><ul><li>Metrics: F1, ROC-AUC, accuracy</li><li>Track circuit depth, shots and runtime</li><li>Publish notebook and environment details</li></ul></article>
+<article class="card"><span class="tag">FINTECH</span><h3>02 · Fraud/anomaly benchmark</h3><p>Build a leakage-safe pipeline on a public, anonymized dataset; start with classical baselines before testing a QML approach on a reduced feature set.</p><ul><li>Address class imbalance</li><li>Measure precision-recall and false positives</li><li>Document limitations and costs</li></ul></article>
+<article class="card"><span class="tag">SECURITY</span><h3>03 · Network traffic classification</h3><p>Test whether a quantum kernel adds value on a small, carefully selected subset of labeled network-flow data.</p><ul><li>Use public data only</li><li>Compare with SVM and tree-based models</li><li>Do not treat QML as a replacement for cryptography</li></ul></article>
+<article class="card"><span class="tag">HEALTHCARE</span><h3>04 · Biomarker classification study</h3><p>Use a public, de-identified dataset and strict train/test separation to explore classification—not clinical diagnosis.</p><ul><li>Control for leakage and confounders</li><li>Report uncertainty and sensitivity</li><li>Never upload private patient data to public tools</li></ul></article>
+<article class="card"><span class="tag">OPTIMIZATION</span><h3>05 · Small routing or portfolio problem</h3><p>Model a toy constrained optimization problem, compare classical heuristics with quantum or quantum-inspired methods, and report scaling behavior.</p><ul><li>Use identical constraints</li><li>Compare solution quality and runtime</li><li>Test across multiple random seeds</li></ul></article>
+<article class="card"><span class="tag">RESEARCH</span><h3>06 · Reproduce a published demo</h3><p>Select a peer-reviewed paper or official demo, reproduce the core result, document discrepancies and propose one controlled extension.</p><ul><li>Pin software versions</li><li>Keep notebooks reproducible</li><li>Respect licenses and cite original work</li></ul></article>
+</div>
+</div>
+</section>
+<section id="roadmap" class="tinted">
+<div class="wrap">
+<div class="section-head"><div><div class="kicker">06 / A practical path</div><h2>Suggested 8-week team roadmap</h2></div></div>
+<div class="steps">
+<div class="step"><h3>Weeks 1–2 · Foundations</h3><p>Align on linear algebra, probability, basic ML, qubits, gates, measurement and circuit intuition.</p></div>
+<div class="step"><h3>Weeks 3–4 · Tools</h3><p>Run Qiskit and PennyLane tutorials. Build one tiny circuit and one hybrid classifier.</p></div>
+<div class="step"><h3>Weeks 5–6 · Benchmark</h3><p>Select a use case, define a fair classical baseline, dataset split, metrics and resource budget.</p></div>
+<div class="step"><h3>Weeks 7–8 · Share</h3><p>Reproduce results, review limitations, publish a clean notebook and agree on the next research question.</p></div>
+</div>
+<div class="card" style="margin-top:18px"><h3>Team working agreement</h3><p>Keep projects small and reproducible. Use public or approved datasets, document negative results, review each other's code, cite prior work, and separate evidence from speculation. Each project should have a research question, owner, baseline, evaluation plan and shareable output.</p></div>
+</div>
+</section>
+<section id="join">
+<div class="wrap">
+<div class="callout">
+<div><div class="kicker" style="color:var(--lime)">07 / Build together</div><h2 style="font-size:2rem;margin:8px 0">Interested in joining the QML team?</h2><p>We welcome AI/ML engineers, quantum researchers, data scientists, healthcare and finance professionals, cybersecurity specialists, students and curious open-source contributors. You don't need to be an expert in every area—bring curiosity and a willingness to learn.</p><p><strong>What we can build:</strong> prototypes, reproducible benchmarks, open-source notebooks, literature reviews and research papers.</p></div>
+<div class="mini"><h3>Tell us where you'd like to contribute</h3><p>Choose an area and use the email or LinkedIn link below to start a conversation.</p><div class="links"><a href="https://www.linkedin.com/feed/" target="_blank" rel="noopener">Connect on LinkedIn ↗</a><a href="https://github.com/" target="_blank" rel="noopener">Explore GitHub ↗</a><a href="https://www.meetup.com/" target="_blank" rel="noopener">Find a meetup ↗</a></div><p class="small" style="color:#cbd8f7">Suggested intro: “I'm interested in QML collaboration. My background is ____. I'd like to contribute to ____ and can commit ____ hours per week.”</p></div>
+</div>
+</div>
+</section>
+<section>
+<div class="wrap">
+<div class="section-head"><div><div class="kicker">Quick reference</div><h2>Questions worth asking in every experiment</h2></div></div>
+<details><summary>Does QML outperform classical ML today?</summary><p>There is no general answer. Results depend on the task, data encoding, model, hardware, noise, compute budget and baseline. Treat advantage as a hypothesis to test—not an assumption.</p></details>
+<details><summary>Is quantum cybersecurity the same as QML?</summary><p>No. Post-quantum cryptography is about cryptographic systems designed to resist quantum attacks. QML applies quantum-computing techniques to machine-learning tasks. They can be part of the same security strategy, but they are different fields.</p></details>
+<details><summary>Do we need access to a physical quantum computer?</summary><p>Not at first. Simulators are useful for learning and controlled experiments. Hardware runs can later expose noise, queue time and device constraints. Record whether results came from a simulator or actual hardware.</p></details>
+<details><summary>What should a good project deliver?</summary><p>A clear question, public/approved data, baseline models, reproducible code, fair metrics, resource accounting, limitations, and a concise write-up of what the experiment did and did not establish.</p></details>
+</div>
+</section>
+</main>
+<footer><div class="wrap"><div class="eyebrow">Quantum ML Lab</div><p>A community-oriented learning and research starting point. Links point to official learning platforms, research repositories and YouTube searches; review each resource before using it in a project.</p><div class="footerlinks"><a href="https://qiskit.qotlabs.org/learning/courses/quantum-machine-learning" target="_blank" rel="noopener">IBM QML</a><a href="https://pennylane.ai/qml" target="_blank" rel="noopener">PennyLane</a><a href="https://arxiv.org/" target="_blank" rel="noopener">arXiv</a><a href="https://github.com/PennyLaneAI" target="_blank" rel="noopener">PennyLane GitHub</a><a href="https://github.com/Qiskit" target="_blank" rel="noopener">Qiskit GitHub</a></div><p class="small" style="color:#8fa2c9;margin-top:20px">Educational content only. No claim of clinical, financial, security or computational advantage is implied.</p></div></footer>
+</body>
+</html>
